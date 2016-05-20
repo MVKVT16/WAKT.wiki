@@ -1,0 +1,1 @@
+Checks if the used protocol is https. If this is the case shows an error message explaining that https does not work on this page.

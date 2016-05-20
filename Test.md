@@ -1,0 +1,1 @@
+Containing the automated test of the WAKT application. 

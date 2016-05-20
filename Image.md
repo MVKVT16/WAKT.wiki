@@ -1,0 +1,1 @@
+The Image map contains all the images and favicons used in WAKT. 

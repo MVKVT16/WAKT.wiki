@@ -1,0 +1,1 @@
+Displays and toggles the side menu.
