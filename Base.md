@@ -3,11 +3,12 @@ The base files are included and used in all subpages of the homepage.
 ## base.scss
 Not notable
 ## base.js
-Not notable
+
+
 
 ### gui class
 
-**showParameter(title, description, content)**    
+**showPopup(title, description, content)**    
 Shows a popup with title, description or content.   
 @parameter title - the string that should be the title.    
 @parameter description - the string that should be the description.    
@@ -27,11 +28,34 @@ Displays an error message if problems occur with i18next.
 **getParameter(name)**  
 used to get parameter values in the get request url.    
 @parameter name - key for requested get parameter.  
-@return - if the parameter is found its value s returned otherwise an empty string
+@return - if the parameter is found its value s returned otherwise an empty string.
+
+**getAllParameters()**    
+Used to fetch all of the parameters in the URL. Parameters are separated using & signs.    
+@return - All parameters if some are found, otherwise returns an empty string. 
+
+**modifyParameterValue(key,newValue)**   
+Takes a specific parameter and changes its value if this parameter exists. If this parameter is not found nothing is changed.    
+@parameter key - the parameter that is to be changed.
+@parameter newValue - the new value of the parameter.
+
+**addParameter(key,value)**    
+Used to add a new parameter with the specified value to the URL. If this parameter already exists it will be modified.    
+@parameter key - the key of the new parameter.
+@parameter value - the value of the new parameter.
+
+**removeParameter(name)**    
+Used to remove a parameter from the URL.     
+@parameter name - the name of the parameter to be removed.
+
+**removeHashtagFromUrl()**    
+Used to get the full URL without a possible # as the last char of the URL.     
+@return - If the # is present at the end of URL return the URL without the #, otherwise returns the URL.  
+
 
 ### geolocation class
 
-**currentPosition(successCallback, errorCallback)**  
+**currentPosition(callback)**  
 Used to determine the users current position.    
 @parameter successCallback - a function that will be called if the position has been determined.  
 @parameter errorCallback - a function that will be called if no position could be found or was denied by user to use location on the website.    
@@ -77,29 +101,55 @@ Used to make a post request to the API which calls MediaWikis Action API to add 
 @parameter callback - a function that will be called when the request has been performed.    
 @return - the provided callback will be called, no data is associated to the callback.
 
-### report class
 
-**getHistory(id, callback)**    
-Used to retrieve the history of reports for an artwork.    
-@parameter id - id of the artwork.  
-@parameter callback - a function that will be called when the request has been performed.    
-@return - the provided callback will be called, history is associated to the callback as an array of events in JSON.
+### oauth class
 
-**setReported(id, callback)**        
-Adds an event to the database stating the artwork as having wrong location information.    
-@parameter id - id of the artwork.  
-@parameter callback - a function that will be called when the request has been performed.    
-@return - the provided callback will be called, no data is associated to the callback.
+**login()**    
+Allows the user to login using oauth.
 
-**removeReported(id, callback)**    
-Adds an event to the database stating the artwork as not having wrong location information.
-@parameter id - id of the artwork.  
-@parameter callback - a function that will be called when the request has been performed.    
-@return - the provided callback will be called, no data is associated to the callback.
+**getUserInfo(callback)**    
+Gets the info about the user.    
+@parameter callback - the function that will receive the info about the user. If no user is found will return an error message.
+
+**logout()**    
+Logs the user out. Displays a popup window that confirm what the user wants to do.
+
+**post(id,title,list,latitude,longitude)**    
+Post information about an artwork to wikipedia.    
+@parameter list - id for the list which is to be used for the suggestion.  
+@parameter title - title of the artwork.     
+@parameter artist - artists name.    
+@parameter year - year of creation.    
+@parameter latitude - suggested locations latitude.    
+@parameter longitude - suggested locations longitude.   
+
+**registerLogoutListener(listenerFunction)**    
+Tells oauth that the listener sent in is the used logoutlistener.    
+@parameter listenerFunction - the listener used to check for the logout.
+
+**registerLoginListener(listenerFunction)**     
+Tells oauth that the provided listener is the used loginlistener.    
+@parameter listenerFunction - the listener used to check for the login. 
+
+### cookie class
+
+**confirmCookieUse()**    
+This function is responsible for showing the popup telling the user that cookies are used on this site.
+
+**getCookie(cookie)**
+Gets the information stored in the cookie.    
+@parameter cookie - the cookie to get information from.
+
+**deleteCookie(cookie)**    
+Deletes a specific cookie.    
+@parameter cookie - the cookie to be deleted.
+
+**deleteAllCookies()**    
+Deletes all cookies.
 
 ### helpFunctions class
 
 **hasCoordinates(artwork)**    
-Checks whether an artwork has coordinates or not.    
+Checks whether an artwork has coordinates or not.     
 @parameter artwork - an artwork object.    
 @return true if the artwork has coordinates, false otherwise.    
