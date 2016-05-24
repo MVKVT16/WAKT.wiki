@@ -12,5 +12,5 @@ File structure for this project
     |-- test/           # Contains the tests for the project
     |-- locales/        # Used to store the different languages
     |-- lib/            # Contains the external libraries used
-    `-- api/            # All the files connecting to any API, the backen
+    |-- api/            # All the files connecting to any API, the backen
  
