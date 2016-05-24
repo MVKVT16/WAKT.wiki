@@ -15,6 +15,7 @@
 
 ###Javascript files
 
+- [[history.js]] 
 - [[https.js]]
 - [[language select.js]]
 - [[nearby.js]]
